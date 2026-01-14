@@ -9,6 +9,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.spiegel.scores352.application.dto.TournamentCreateDTO;
 import com.spiegel.scores352.application.dto.TournamentDTO;
 import com.spiegel.scores352.application.service.TournamentsServices;
+import com.spiegel.scores352.presentation.response.PaginatedResponse;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,6 +21,13 @@ import org.springframework.web.bind.annotation.PathVariable;
 public class TournamentsController {
     @Autowired
     private TournamentsServices tournamentsServices;
+
+    @GetMapping
+    public ResponseEntity<PaginatedResponse<TournamentDTO>> listTournaments(Pageable pageable) {
+        Page<TournamentDTO> page = this.tournamentsServices.listTournaments(pageable);
+        PaginatedResponse<TournamentDTO> response = new PaginatedResponse<TournamentDTO>(page);
+        return(ResponseEntity.ok(response));
+    }
 
     @GetMapping("/{id}")
     public ResponseEntity<TournamentDTO> findTournamentById(@PathVariable Long id) {

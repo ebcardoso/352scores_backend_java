@@ -7,6 +7,8 @@ import com.spiegel.scores352.application.dto.TournamentDTO;
 import com.spiegel.scores352.application.mapper.TournamentMapper;
 import com.spiegel.scores352.domain.model.Tournament;
 import com.spiegel.scores352.domain.repository.TournamentsRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 @Service
 public class TournamentsServices {
@@ -15,6 +17,10 @@ public class TournamentsServices {
 
     @Autowired
     private TournamentMapper mapper;
+    
+    public Page<TournamentDTO> listTournaments(Pageable pageable) {
+        return(this.tournamentsRepository.findAll(pageable).map(mapper::toDto));
+    }
 
     public TournamentDTO findTournamentById(Long id) {
         Tournament tournament = this.tournamentsRepository.getReferenceById(id);
