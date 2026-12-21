@@ -6,12 +6,12 @@ import lombok.Data;
 @Data
 public class TeamDTO {
     @JsonProperty("id")
-    private Integer id;
+    private Long id;
 
     @JsonProperty("name")
     private String name;
 
-    @JsonProperty("city_team")
+    @JsonProperty("cityTeam")
     private String cityTeam;
 
     @JsonProperty("active")

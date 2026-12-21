@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 public class TeamsController {
     @Autowired
     private TeamsServices teamsServices;
-    
+
     @GetMapping
     public ResponseEntity<PaginatedResponse<TeamDTO>> listTeams(Pageable pageable) {
         Page<TeamDTO> page = this.teamsServices.listTeams(pageable);
@@ -25,7 +25,7 @@ public class TeamsController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<TeamDTO> findTeamById(@PathVariable Integer id) {
+    public ResponseEntity<TeamDTO> findTeamById(@PathVariable Long id) {
         TeamDTO response = this.teamsServices.findTeamByID(id);
         return(ResponseEntity.ok(response));
     }
@@ -43,7 +43,7 @@ public class TeamsController {
     }
 
     @DeleteMapping("/{id}")
-    public void deleteTeam(@PathVariable Integer id) {
+    public void deleteTeam(@PathVariable Long id) {
         this.teamsServices.deleteTeam(id);
     }
 }

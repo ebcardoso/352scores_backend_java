@@ -18,12 +18,12 @@ public class TeamsServices{
 
     @Autowired
     private TeamMapper mapper;
-    
+
     public Page<TeamDTO> listTeams(Pageable pageable) {
         return(this.repository.findAll(pageable).map(mapper::toDto));
     }
 
-    public TeamDTO findTeamByID(Integer id) {
+    public TeamDTO findTeamByID(Long id) {
         Team team = this.repository.getReferenceById(id);
         return(this.mapper.toDto(team));
     }
@@ -42,7 +42,7 @@ public class TeamsServices{
         return(this.mapper.toDto(updatedTeam));
     }
 
-    public void deleteTeam(Integer id) {
+    public void deleteTeam(Long id) {
         this.repository.deleteById(id);
     }
 }

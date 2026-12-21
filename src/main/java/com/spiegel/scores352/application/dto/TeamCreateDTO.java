@@ -14,10 +14,10 @@ public class TeamCreateDTO {
     @JsonProperty("name")
     private String name;
 
-    @NotNull(message = "'city_team' is required")
-    @NotEmpty(message = "'city_team' is required")
-    @NotEmpty(message = "'city_team' is required")
-    @JsonProperty("city_team")
+    @NotNull(message = "'cityTeam' is required")
+    @NotEmpty(message = "'cityTeam' is required")
+    @NotBlank(message = "'cityTeam' is required")
+    @JsonProperty("cityTeam")
     private String cityTeam;
 
     @JsonProperty("active")
