@@ -35,7 +35,7 @@ public class TournamentCreateDTO {
 
     @NotNull(message = "Tournament type cannot be null")
     @Min(value = 1, message = "Tournament type must be greater than or equal to 1")
-    @Max(value = 3, message = "Tournament type must be less than or equal to 1000")
+    @Max(value = 3, message = "Tournament type must be less than or equal to 3")
     @JsonProperty("tournamentType")
     private int tournamentType;
 

@@ -3,11 +3,13 @@ package com.spiegel.scores352.presentation.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.spiegel.scores352.application.dto.TournamentCreateDTO;
 import com.spiegel.scores352.application.dto.TournamentDTO;
+import com.spiegel.scores352.application.dto.TournamentUpdateDTO;
 import com.spiegel.scores352.application.service.TournamentsServices;
 import com.spiegel.scores352.presentation.response.PaginatedResponse;
 import org.springframework.data.domain.Pageable;
@@ -38,6 +40,12 @@ public class TournamentsController {
     @PostMapping
     public ResponseEntity<TournamentDTO> createTournament(@RequestBody TournamentCreateDTO tournamentDTO) {
         TournamentDTO response = this.tournamentsServices.createTournament(tournamentDTO);
+        return(ResponseEntity.ok(response));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<TournamentDTO> updateTournament(@PathVariable Long id, @RequestBody TournamentUpdateDTO tournamentDTO) {
+        TournamentDTO response = this.tournamentsServices.updateTournament(id, tournamentDTO);
         return(ResponseEntity.ok(response));
     }
 

@@ -17,7 +17,7 @@ public class PaginatedResponse<T> {
     @JsonProperty("content")
     private List<T> content;
     
-    public PaginatedResponse(Page page) {
+    public PaginatedResponse(Page<T> page) {
         this.totalPages = page.getTotalPages();
         this.totalElements = page.getTotalElements();
         this.content = page.getContent();
