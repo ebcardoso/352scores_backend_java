@@ -6,16 +6,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 @Data
 public class TournamentUpdateDTO {
-    @NotNull(message = "Id type cannot be null")
-    @Min(value = 1, message = "Id must be greater than or equal to 1")
-    @JsonProperty("id")
-    private Long id;
-
     @JsonProperty("name")
     private String name;
 

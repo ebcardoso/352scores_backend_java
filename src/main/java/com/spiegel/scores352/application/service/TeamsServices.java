@@ -35,8 +35,11 @@ public class TeamsServices{
         return(this.mapper.toDto(savedTeam));
     }
 
-    public TeamDTO updateTeam(TeamUpdateDTO teamUpdateDTO) {
-        Team team = this.mapper.toEntity(teamUpdateDTO);
+    public TeamDTO updateTeam(Long id, TeamUpdateDTO teamUpdateDTO) {
+        Team team = this.repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Team not found"));
+
+        this.mapper.toEntity(teamUpdateDTO, team);
         Team updatedTeam = this.repository.save(team);
 
         return(this.mapper.toDto(updatedTeam));

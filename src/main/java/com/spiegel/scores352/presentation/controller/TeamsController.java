@@ -36,9 +36,9 @@ public class TeamsController {
         return(ResponseEntity.ok(response));
     }
 
-    @PutMapping
-    public ResponseEntity<TeamDTO> updateTeam(@RequestBody TeamUpdateDTO teamDTO) {
-        TeamDTO response = this.teamsServices.updateTeam(teamDTO);
+    @PutMapping("/{id}")
+    public ResponseEntity<TeamDTO> updateTeam(@PathVariable Long id, @RequestBody TeamUpdateDTO teamDTO) {
+        TeamDTO response = this.teamsServices.updateTeam(id, teamDTO);
         return(ResponseEntity.ok(response));
     }
 
