@@ -6,6 +6,7 @@ import com.spiegel.scores352.application.dto.TeamUpdateDTO;
 import com.spiegel.scores352.application.mapper.TeamMapper;
 import com.spiegel.scores352.domain.model.Team;
 import com.spiegel.scores352.domain.repository.TeamsRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -24,7 +25,8 @@ public class TeamsServices{
     }
 
     public TeamDTO findTeamByID(Long id) {
-        Team team = this.repository.getReferenceById(id);
+        Team team = this.repository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Team not found"));
         return(this.mapper.toDto(team));
     }
 
@@ -37,7 +39,7 @@ public class TeamsServices{
 
     public TeamDTO updateTeam(Long id, TeamUpdateDTO teamUpdateDTO) {
         Team team = this.repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Team not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Team not found"));
 
         this.mapper.toEntity(teamUpdateDTO, team);
         Team updatedTeam = this.repository.save(team);
@@ -46,6 +48,8 @@ public class TeamsServices{
     }
 
     public void deleteTeam(Long id) {
-        this.repository.deleteById(id);
+        Team team = this.repository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Team not found"));
+        this.repository.delete(team);
     }
 }

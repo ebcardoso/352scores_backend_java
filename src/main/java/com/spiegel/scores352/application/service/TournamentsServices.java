@@ -8,6 +8,7 @@ import com.spiegel.scores352.application.dto.TournamentUpdateDTO;
 import com.spiegel.scores352.application.mapper.TournamentMapper;
 import com.spiegel.scores352.domain.model.Tournament;
 import com.spiegel.scores352.domain.repository.TournamentsRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -24,7 +25,8 @@ public class TournamentsServices {
     }
 
     public TournamentDTO findTournamentById(Long id) {
-        Tournament tournament = this.tournamentsRepository.getReferenceById(id);
+        Tournament tournament = this.tournamentsRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Tournament not found"));
         return(this.mapper.toDto(tournament));
     }
 
@@ -37,7 +39,7 @@ public class TournamentsServices {
 
     public TournamentDTO updateTournament(Long id, TournamentUpdateDTO tournamentUpdateDTO) {
         Tournament tournament = this.tournamentsRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Tournament not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Tournament not found"));
 
         this.mapper.toEntity(tournamentUpdateDTO, tournament);
         Tournament updatedTournament = this.tournamentsRepository.save(tournament);
@@ -46,6 +48,8 @@ public class TournamentsServices {
     }
     
     public void deleteTournament(Long id) {
-        this.tournamentsRepository.deleteById(id);
+        Tournament tournament = this.tournamentsRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Tournament not found"));
+        this.tournamentsRepository.delete(tournament);
     }
 }

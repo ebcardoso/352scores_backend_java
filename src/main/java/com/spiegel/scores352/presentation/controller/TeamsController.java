@@ -5,6 +5,7 @@ import com.spiegel.scores352.application.dto.TeamDTO;
 import com.spiegel.scores352.application.dto.TeamUpdateDTO;
 import com.spiegel.scores352.application.service.TeamsServices;
 import com.spiegel.scores352.presentation.response.PaginatedResponse;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Page;
@@ -31,19 +32,20 @@ public class TeamsController {
     }
 
     @PostMapping
-    public ResponseEntity<TeamDTO> createTeam(@RequestBody TeamCreateDTO teamDTO) {
+    public ResponseEntity<TeamDTO> createTeam(@RequestBody @Valid TeamCreateDTO teamDTO) {
         TeamDTO response = this.teamsServices.createTeam(teamDTO);
         return(ResponseEntity.ok(response));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TeamDTO> updateTeam(@PathVariable Long id, @RequestBody TeamUpdateDTO teamDTO) {
+    public ResponseEntity<TeamDTO> updateTeam(@PathVariable Long id, @RequestBody @Valid TeamUpdateDTO teamDTO) {
         TeamDTO response = this.teamsServices.updateTeam(id, teamDTO);
         return(ResponseEntity.ok(response));
     }
 
     @DeleteMapping("/{id}")
-    public void deleteTeam(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteTeam(@PathVariable Long id) {
         this.teamsServices.deleteTeam(id);
+        return(ResponseEntity.noContent().build());
     }
 }

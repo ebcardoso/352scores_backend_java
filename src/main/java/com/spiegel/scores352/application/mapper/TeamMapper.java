@@ -3,10 +3,7 @@ package com.spiegel.scores352.application.mapper;
 import com.spiegel.scores352.application.dto.TeamCreateDTO;
 import com.spiegel.scores352.application.dto.TeamDTO;
 import com.spiegel.scores352.application.dto.TeamUpdateDTO;
-import com.spiegel.scores352.application.dto.TournamentUpdateDTO;
 import com.spiegel.scores352.domain.model.Team;
-import com.spiegel.scores352.domain.model.Tournament;
-
 import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

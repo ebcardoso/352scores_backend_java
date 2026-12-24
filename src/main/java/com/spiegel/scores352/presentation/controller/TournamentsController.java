@@ -12,6 +12,7 @@ import com.spiegel.scores352.application.dto.TournamentDTO;
 import com.spiegel.scores352.application.dto.TournamentUpdateDTO;
 import com.spiegel.scores352.application.service.TournamentsServices;
 import com.spiegel.scores352.presentation.response.PaginatedResponse;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -38,19 +39,20 @@ public class TournamentsController {
     }
 
     @PostMapping
-    public ResponseEntity<TournamentDTO> createTournament(@RequestBody TournamentCreateDTO tournamentDTO) {
+    public ResponseEntity<TournamentDTO> createTournament(@RequestBody @Valid TournamentCreateDTO tournamentDTO) {
         TournamentDTO response = this.tournamentsServices.createTournament(tournamentDTO);
         return(ResponseEntity.ok(response));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TournamentDTO> updateTournament(@PathVariable Long id, @RequestBody TournamentUpdateDTO tournamentDTO) {
+    public ResponseEntity<TournamentDTO> updateTournament(@PathVariable Long id, @RequestBody @Valid TournamentUpdateDTO tournamentDTO) {
         TournamentDTO response = this.tournamentsServices.updateTournament(id, tournamentDTO);
         return(ResponseEntity.ok(response));
     }
 
     @DeleteMapping("/{id}")
-    public void deleteTeam(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteTournament(@PathVariable Long id) {
         this.tournamentsServices.deleteTournament(id);
+        return(ResponseEntity.noContent().build());
     }
 }
