@@ -12,8 +12,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -43,11 +43,21 @@ public class UsersController {
         return ResponseEntity.ok(usersService.createUser(dto));
     }
 
-    @PutMapping("/{id}")
+    @PatchMapping("/{id}")
     public ResponseEntity<UserDTO> updateUser(
             @PathVariable Long id,
             @RequestBody @Valid UserUpdateDTO dto) {
         return ResponseEntity.ok(usersService.updateUser(id, dto));
+    }
+
+    @PatchMapping("/{id}/block")
+    public ResponseEntity<UserDTO> blockUser(@PathVariable Long id) {
+        return ResponseEntity.ok(usersService.blockUser(id));
+    }
+
+    @PatchMapping("/{id}/unblock")
+    public ResponseEntity<UserDTO> unblockUser(@PathVariable Long id) {
+        return ResponseEntity.ok(usersService.unblockUser(id));
     }
 
     @DeleteMapping("/{id}")

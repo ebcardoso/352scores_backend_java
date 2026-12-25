@@ -54,8 +54,23 @@ public class UsersService {
         return mapper.toDto(repository.save(user));
     }
 
+    public UserDTO blockUser(Long id) {
+        return setUserBlocked(id, true);
+    }
+
+    public UserDTO unblockUser(Long id) {
+        return setUserBlocked(id, false);
+    }
+
     public void deleteUser(Long id) {
         repository.delete(findUser(id));
+    }
+
+    // Private Methods
+    private UserDTO setUserBlocked(Long id, boolean blocked) {
+        User user = findUser(id);
+        user.setBlocked(blocked);
+        return mapper.toDto(repository.save(user));
     }
 
     private User findUser(Long id) {
